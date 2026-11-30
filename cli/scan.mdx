@@ -6,6 +6,8 @@ description: "Run all analysis engines in parallel, get a 0–100 score, and see
 
 `aislop scan` is the foundation of everything else in aislop. It runs six deterministic engines in parallel—formatting, linting, code quality, AI slop detection, security, and architecture—across all supported files in your project, then produces a single 0–100 score alongside a prioritised list of findings. The whole thing is sub-second on most codebases and produces identical output every time you run it on the same code.
 
+To use an installed Ruff for this run, use `aislop scan --ruff project`. Set [`lint.ruff`](/configuration/config-file#python-linting-and-formatting) to use it on every run.
+
 ## Basic usage
 
 ```bash
@@ -134,8 +136,8 @@ When you pass `--json` (or `--format json`), aislop prints a single JSON object 
 ```json
 {
   "schemaVersion": "1",
-  "cliVersion": "0.23.1",
-  "version": "0.23.1",
+  "cliVersion": "0.23.2",
+  "version": "0.23.2",
   "score": 87,
   "label": "Healthy",
   "engines": {

@@ -6,6 +6,8 @@ description: "Mechanically fix reversible and low-risk findings, then use aislop
 
 `aislop fix` is the deterministic cleanup layer. It applies mechanical fixes first - unused imports, narrative comments, formatting, dead code - and can still print or open a structured prompt for older agent handoff flows. For the full local repair workflow with worktrees, provider setup, verification, sessions, and optional PR publishing, use [`aislop agent`](/cli/agent).
 
+To use an installed Ruff for this run, use `aislop fix --ruff project`. Set [`lint.ruff`](/configuration/config-file#python-linting-and-formatting) to use it on every run.
+
 ## Fix workflow
 
 Work through the stages in order to reach 100/100 with the least disruption to your codebase:
