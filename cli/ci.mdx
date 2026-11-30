@@ -12,6 +12,8 @@ The simplest set-and-forget form always pulls the latest published CLI, so there
 npx --yes aislop@latest ci
 ```
 
+To use an installed Ruff for this run, use `aislop ci --ruff project`. Set [`lint.ruff`](/configuration/config-file#python-linting-and-formatting) to use it on every run.
+
 ## Basic usage
 
 ```bash
@@ -94,8 +96,8 @@ aislop ci --changes --base FETCH_HEAD
 ```json
 {
   "schemaVersion": "1",
-  "cliVersion": "0.23.1",
-  "version": "0.23.1",
+  "cliVersion": "0.24.0",
+  "version": "0.24.0",
   "score": 87,
   "label": "Healthy",
   "engines": {
@@ -170,7 +172,7 @@ ci:
     - uses: actions/checkout@v4
     - uses: scanaislop/aislop@v1
       with:
-        version: latest   # or pin, e.g. "0.23.1", for reproducible builds
+        version: latest   # or pin, e.g. "0.24.0", for reproducible builds
     ```
   </Tab>
   <Tab title="GitLab CI">

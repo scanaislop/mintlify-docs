@@ -328,3 +328,14 @@ The following pre-built configs are available as starting points. Copy one into 
 <Tip>
   Run `aislop doctor` after editing your config to confirm that every enabled engine has the tools it needs installed.
 </Tip>
+
+## Python linting and formatting
+
+To use your project's pinned Ruff in local commands and in CI, install it and add:
+
+```yaml
+lint:
+  ruff: project
+```
+
+Run `aislop ci`, `aislop scan`, or `aislop fix` as usual. Project mode checks a trusted project virtual environment, then `PATH`. If Ruff is missing, the command reports an error. Use `--ruff packaged` to select the packaged engine for a single run. By default, the packaged engine reports unsupported rules as informational notices with zero score impact.

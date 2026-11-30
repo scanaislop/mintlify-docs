@@ -14,12 +14,12 @@ Check behavior against `scanaislop/aislop` (CLI) before changing commands, flags
 
 Current product facts:
 
-- CLI version: 0.23.1
+- CLI version: 0.24.0
 - 12 language targets: TypeScript, JavaScript, Expo / React Native, Python, Go, Rust, Ruby, PHP, Java, Scala (beta), C#, C/C++
 - Six engines: format, lint, code-quality, ai-slop, security, architecture (opt-in)
 - Deterministic: no LLM in the runtime path
 - Default scoring `smoothing` is `5` (changed in 0.15.0)
-- Optional Ruff / golangci-lint binaries: run `aislop-tools` after install; package install does not run lifecycle scripts
+- The Python engine ships with the CLI. Set `lint.ruff: project` to use a pinned Ruff. For optional golangci-lint, run `aislop-tools` after install; package install does not run lifecycle scripts
 
 ## Style
 
