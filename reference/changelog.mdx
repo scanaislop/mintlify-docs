@@ -4,6 +4,12 @@ sidebarTitle: "Changelog"
 description: "Recent aislop releases and the user-facing changes they introduced."
 ---
 
+## 0.24.2 (2026-12-14)
+
+- Preview automatic fixes with `aislop fix --dry-run` from the scan summary. Python fixes now respect excluded files and `.aislopignore`.
+- Start Claude Code sessions in streaming mode and check Git and provider setup with `aislop agent plan`. Agent sessions reuse scan results when selecting findings.
+- Install on Node 20 with strict npm engine checks. Tool downloads now respect `Retry-After` when a server limits requests.
+
 ## 0.24.1 (2026-12-09)
 
 - The CLI installs with strict engine checks on Node 20.20.2. The Go tool installer uses the system tar executable on macOS and Linux after verifying the archive checksum.
