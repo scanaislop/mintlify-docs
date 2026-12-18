@@ -6,6 +6,16 @@ description: "Gate every pull request and push with aislop's 0–100 quality sco
 
 GitHub Actions is the fastest way to enforce aislop's quality gate on every pull request and push to your main branch. You can choose between a self-contained workflow that calls `npx` directly — always running the latest CLI with nothing to update — or the Marketplace Action (`scanaislop/aislop@v1`) that wraps Node setup and the CLI in a single step.
 
+## Require source coverage
+
+After checkout, enable strict coverage with the action input below. It defaults to false. See [CI coverage](/cli/ci#check-source-coverage) for the scope and exit rules.
+
+```yaml
+- uses: scanaislop/aislop@v0.25.0
+  with:
+    strict-coverage: "true"
+```
+
 ## Fastest path: `aislop init`
 
 Run the interactive setup command and accept the GitHub Actions workflow prompt. It writes both the policy file and the workflow file for you, then you commit and push.

@@ -6,6 +6,14 @@ description: "Run aislop as a quality gate in any CI provider. Returns a failing
 
 `aislop ci` is the same scan engine as `aislop scan`, wrapped in a gate. It prints JSON and returns a nonzero status when the scan fails a gate. If an engine fails, the score is withheld and findings from completed checks remain available.
 
+## Check source coverage
+
+Run `aislop ci --strict-coverage` in a Git checkout to fail when recognised source files are unsupported, excluded or generated. The default gate stays unchanged. Inspect `coverage.scope` in the JSON output to see the affected extensions.
+
+Use `--include src` to narrow the scope or `--changes --base origin/main` to audit a pull request. A full audit with no selected source fails. A documentation-only diff can pass. Set `ci.failOnMissingTools` to require external tools.
+
+## Run the gate
+
 The simplest set-and-forget form always pulls the latest published CLI, so there is nothing to pin or bump:
 
 ```bash
