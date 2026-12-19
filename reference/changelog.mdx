@@ -4,6 +4,12 @@ sidebarTitle: "Changelog"
 description: "Recent aislop releases and the user-facing changes they introduced."
 ---
 
+## 0.25.1 (2026-12-19)
+
+- If Clippy is missing, aislop reports it and skips Rust linting without starting Cargo.
+- If Maven Central rate-limits a tool download, aislop tries a mirror and verifies the same SHA-256 checksum.
+- Update Biome to 2.6.11 and oxlint to 1.98.0.
+
 ## 0.25.0 (2026-12-18)
 
 - Add `aislop ci --strict-coverage` to fail on unsupported, excluded or generated source in the selected Git scope. Existing CI defaults are unchanged.
