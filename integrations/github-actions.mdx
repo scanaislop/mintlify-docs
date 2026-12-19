@@ -11,8 +11,9 @@ GitHub Actions is the fastest way to enforce aislop's quality gate on every pull
 After checkout, enable strict coverage with the action input below. It defaults to false. See [CI coverage](/cli/ci#check-source-coverage) for the scope and exit rules.
 
 ```yaml
-- uses: scanaislop/aislop@v0.25.1
+- uses: scanaislop/aislop@v1
   with:
+    version: "0.25.1"
     strict-coverage: "true"
 ```
 
@@ -68,9 +69,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: scanaislop/aislop@v1        # or pin: @v0.24.0
+      - uses: scanaislop/aislop@v1        # or pin: @v0.25.1
         with:
-          version: latest                 # CLI version; pin e.g. "0.24.0" for reproducibility
+          version: latest                 # CLI version; pin e.g. "0.25.1" for reproducibility
 ```
 
 ### Action inputs
@@ -80,7 +81,7 @@ jobs:
 | `directory` | No | `"."` | Directory to scan. |
 | `node-version` | No | `"24"` | Node.js version to install before running aislop. |
 | `format` | No | `"json"` | Output format — `"json"` (CI-friendly) or `"human"`. |
-| `version` | No | Empty | Override the CLI version, e.g. `"0.24.0"` or `"latest"`. When empty, a release tag or commit SHA runs its matching CLI version; `@v1` and branches run the latest release. |
+| `version` | No | Empty | Override the CLI version, e.g. `"0.25.1"` or `"latest"`. When empty, a release tag or commit SHA runs its matching CLI version; `@v1` and branches run the latest release. |
 
 ## PR-scoped gating
 
