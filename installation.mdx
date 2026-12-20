@@ -104,10 +104,16 @@ More details: [aislop on PyPI](https://pypi.org/project/aislop/)
 
 ## GitHub Packages
 
+Use your GitHub username and a classic personal access token with `read:packages` at the password prompt. Keep the token out of the repository. Only the `@scanaislop` scope uses GitHub Packages.
+
+[@scanaislop/aislop](https://github.com/scanaislop/aislop/pkgs/npm/aislop)
+
 aislop is also published as `@scanaislop/aislop` on GitHub Packages. Use this channel when your organisation's security policy requires packages to be sourced from GitHub's registry:
 
 ```bash
-npm install --save-dev @scanaislop/aislop --registry=https://npm.pkg.github.com
+npm login --scope=@scanaislop --registry=https://npm.pkg.github.com --auth-type=legacy
+npm install --save-dev @scanaislop/aislop
+npx --no-install aislop scan
 ```
 
 ## Bundled tooling

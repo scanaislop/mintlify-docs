@@ -27,7 +27,7 @@ The server registers four tools that the AI agent can call during a coding sessi
 
 ## Quick start (no install)
 
-The fastest way to add the MCP server is with `npx -y aislop-mcp`, which downloads and runs the server on demand without a global install.
+The fastest way to add the MCP server is with `npx -y --package=aislop@latest -- aislop-mcp`, which downloads and runs the server on demand without a global install.
 
 ```jsonc
 // Claude Desktop config or ~/.cursor/mcp.json
@@ -35,7 +35,7 @@ The fastest way to add the MCP server is with `npx -y aislop-mcp`, which downloa
   "mcpServers": {
     "aislop": {
       "command": "npx",
-      "args": ["-y", "aislop-mcp"]
+      "args": ["-y", "--package=aislop@latest", "--", "aislop-mcp"]
     }
   }
 }
@@ -54,7 +54,7 @@ The fastest way to add the MCP server is with `npx -y aislop-mcp`, which downloa
       "mcpServers": {
         "aislop": {
           "command": "npx",
-          "args": ["-y", "aislop-mcp"]
+          "args": ["-y", "--package=aislop@latest", "--", "aislop-mcp"]
         }
       }
     }
@@ -71,7 +71,7 @@ The fastest way to add the MCP server is with `npx -y aislop-mcp`, which downloa
       "mcpServers": {
         "aislop": {
           "command": "npx",
-          "args": ["-y", "aislop-mcp"]
+          "args": ["-y", "--package=aislop@latest", "--", "aislop-mcp"]
         }
       }
     }
@@ -80,25 +80,19 @@ The fastest way to add the MCP server is with `npx -y aislop-mcp`, which downloa
     Reload Cursor for the change to take effect.
   </Tab>
   <Tab title="Codex CLI">
-    Add the server to your Codex MCP configuration:
+    Add this to `~/.codex/config.toml` and restart Codex.
 
-    ```jsonc
-    // ~/.codex/config.json
-    {
-      "mcpServers": {
-        "aislop": {
-          "command": "npx",
-          "args": ["-y", "aislop-mcp"]
-        }
-      }
-    }
+    ```toml
+    [mcp_servers.aislop]
+    command = "npx"
+    args = ["-y", "--package=aislop@latest", "--", "aislop-mcp"]
     ```
   </Tab>
 </Tabs>
 
 ## Using a globally installed binary
 
-If you have installed `aislop-mcp` globally (`npm i -g aislop-mcp`), reference the binary directly instead of using `npx`. This avoids the package resolution step on every server start.
+If you have installed `aislop` globally (`npm i -g aislop`), reference the binary directly instead of using `npx`. This avoids the package resolution step on every server start.
 
 ```jsonc
 {
@@ -111,7 +105,7 @@ If you have installed `aislop-mcp` globally (`npm i -g aislop-mcp`), reference t
 ```
 
 <Tip>
-Using `npx -y aislop-mcp` always picks up the latest published version of the MCP server automatically — no version to bump and no global install to maintain.
+Using `npx -y --package=aislop@latest -- aislop-mcp` always picks up the latest published version of the MCP server automatically — no version to bump and no global install to maintain.
 </Tip>
 
 ## How agents use the tools
@@ -137,5 +131,5 @@ Once the server is running, the AI agent can call the tools during a session. A 
 </Steps>
 
 <Note>
-The MCP server shells out to the `aislop` CLI. Make sure aislop is installed and available on the PATH used by your environment, or install it globally with `npm i -g aislop` before starting the server.
+The npx setup requires Node.js 20+ and npm on your editor’s PATH. The server ships in the `aislop` package. If you configured `aislop-mcp` directly, make sure your editor can find that executable.
 </Note>
