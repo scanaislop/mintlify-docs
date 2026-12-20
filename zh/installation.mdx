@@ -104,10 +104,16 @@ pipx upgrade aislop
 
 ## GitHub Packages
 
+输入 GitHub 用户名，并在密码提示处输入具有 `read:packages` 权限的经典个人访问令牌。请勿将令牌提交到仓库。
+
+[@scanaislop/aislop](https://github.com/scanaislop/aislop/pkgs/npm/aislop)
+
 aislop 也以 `@scanaislop/aislop` 的名称发布在 GitHub Packages 上。如果你所在组织的安全策略要求软件包必须来自 GitHub 的 registry，可以使用这个渠道：
 
 ```bash
-npm install --save-dev @scanaislop/aislop --registry=https://npm.pkg.github.com
+npm login --scope=@scanaislop --registry=https://npm.pkg.github.com --auth-type=legacy
+npm install --save-dev @scanaislop/aislop
+npx --no-install aislop scan
 ```
 
 ## 内置工具

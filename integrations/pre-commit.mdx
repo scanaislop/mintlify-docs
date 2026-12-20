@@ -29,7 +29,7 @@ aislop exits non-zero when it finds issues above your configured threshold, whic
 
 ## Approach 2: pre-commit framework hook
 
-If your project already uses the [pre-commit](https://pre-commit.com) framework, add the aislop hook to your `.pre-commit-config.yaml`. The bundled hook runs `aislop scan --staged` automatically.
+If your project already uses the [pre-commit](https://pre-commit.com) framework, add the aislop hook to your `.pre-commit-config.yaml`. This local hook requires Node.js 20+ and npm. The first run downloads the pinned version.
 
 <Steps>
   <Step title="Install the pre-commit framework">
@@ -45,17 +45,16 @@ If your project already uses the [pre-commit](https://pre-commit.com) framework,
     ```yaml
     # .pre-commit-config.yaml
     repos:
-      - repo: https://github.com/scanaislop/aislop
-        rev: v1
+      - repo: local
         hooks:
           - id: aislop
+            name: aislop
+            entry: npx --yes --package=aislop@0.25.1 -- aislop scan --staged
+            language: system
+            pass_filenames: false
+            require_serial: true
     ```
 
-    The hook is defined with these properties:
-    - **entry**: `aislop scan --staged` — scans only staged files
-    - **language**: `node`
-    - **pass_filenames**: `false` — aislop discovers staged files itself
-    - **require_serial**: `true` — runs after other hooks complete
   </Step>
 
   <Step title="Install the hooks into your repository">
@@ -70,7 +69,7 @@ If your project already uses the [pre-commit](https://pre-commit.com) framework,
     To check your entire codebase before the first commit gate:
 
     ```bash
-    pre-commit run aislop --all-files
+    npx --yes --package=aislop@0.25.1 -- aislop scan .
     ```
   </Step>
 </Steps>
