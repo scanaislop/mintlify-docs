@@ -97,6 +97,8 @@ You can disable telemetry at any level of your stack. The following list is orde
 </Accordion>
 
 <Accordion title="4. CI environments (no config)">
+  Configurations created by 0.25.1 and earlier can contain an explicit `telemetry.enabled: true`. Remove that setting to use the CI default, or set it to `false` to disable telemetry everywhere.
+
   When `CI=true` is set in the environment and there is no explicit `telemetry.enabled` value in config, aislop disables telemetry automatically. This means standard CI providers (GitHub Actions, CircleCI, GitLab CI, etc.) are opted out by default without any configuration.
 </Accordion>
 
