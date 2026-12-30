@@ -6,6 +6,10 @@ description: "Expose aislop's scan, fix, and explain tools inside Claude Desktop
 
 The aislop MCP server exposes aislop's core capabilities as Model Context Protocol (MCP) tools, making them available directly inside AI coding environments like Claude Desktop, Cursor, and OpenAI Codex. Once configured, your AI agent can scan files, auto-fix issues, explain individual rules, and capture baselines without leaving the editor or switching to a terminal.
 
+## Start with the installed CLI
+
+With aislop 0.26.0 or later, run `aislop mcp` to start the server over stdio. Set your client's command to `aislop` and its arguments to `["mcp"]`. The server uses the installed CLI for fixes, so it can run them without downloading another copy. The `aislop-mcp` command still works.
+
 ## What the MCP server provides
 
 The server registers four tools that the AI agent can call during a coding session:
