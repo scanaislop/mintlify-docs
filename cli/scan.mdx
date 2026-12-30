@@ -56,6 +56,8 @@ npx aislop@latest scan
 <ParamField query="--staged" type="boolean">
   Only scan files that are currently staged (added to the git index). Useful in a pre-commit hook to catch issues before they land in history.
 
+  After an interactive scan at the Git root, the staged scan suggestion keeps the same runner you used, such as `npx` or `bunx`.
+
   ```bash
   aislop scan --staged
   ```
@@ -136,8 +138,8 @@ When you pass `--json` (or `--format json`), aislop prints a single JSON object 
 ```json
 {
   "schemaVersion": "1",
-  "cliVersion": "0.26.0",
-  "version": "0.26.0",
+  "cliVersion": "0.26.1",
+  "version": "0.26.1",
   "score": 87,
   "label": "Healthy",
   "engines": {
