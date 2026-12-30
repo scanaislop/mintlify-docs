@@ -19,6 +19,8 @@ aislop emits six named events across the CLI and MCP server lifecycle.
 | `mcp_tool_called` | Each invocation of `aislop_scan`, `aislop_fix`, `aislop_why`, or `aislop_baseline` through the MCP server |
 | `hook_scan_completed` | After a Claude, Cursor, Gemini, or pi agent hook finishes a scoped scan |
 
+Scan and CI events include a `scan_scope` label (`full`, `changes` or `staged`). It excludes file paths and Git references.
+
 ### Properties sent with every event
 
 Every event always includes the following fields:
