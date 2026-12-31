@@ -42,7 +42,7 @@ The code quality engine measures structural complexity, surfaces dead code, and 
 | `complexity/file-too-large` | Files exceeding the configurable line limit (default: 400) |
 | `complexity/deep-nesting` | Control-flow nesting beyond the configurable threshold (default: 5) |
 | `complexity/too-many-params` | Functions with too many parameters (default: 6). For Python, only required parameters count — `self`/`cls`, `*args`/`**kwargs`, `*`/`/` separators, and defaulted parameters are excluded. |
-| `code-quality/duplicate-block` | Repeated blocks of implementation code that should be extracted or shared |
+| `code-quality/duplicate-block` | Repeated logic within a JavaScript or TypeScript file, across JavaScript and TypeScript files, or between Python files. Cross-file reports point to the original location. |
 | `code-quality/repeated-chained-call` | Repeated long call chains on the same receiver that should be cached or factored out |
 | `code-quality/unused-declaration` | Unused top-level declarations that are safe to remove |
 | `knip/files` | Unused files not imported anywhere (JS/TS; fixable with `fix -f`) |
@@ -68,6 +68,7 @@ These are the rules that make aislop unique. They specifically target the patter
 |---|---|---|
 | `ai-slop/trivial-comment` | warning | Comments that restate the code (`// Import React`, `// Return the value`) |
 | `ai-slop/narrative-comment` | warning | Decorative separators, phase/section headers, JSDoc preambles without meaningful tags, cross-reference commentary, and prose blocks with an AI-narration signal (restatement openers or step-by-step narration). Length alone is not flagged. |
+| `ai-slop/unused-css` | warning | CSS and SCSS classes with no detected reference. Check runtime-generated markup before removing a selector. |
 | `ai-slop/swallowed-exception` | error | Empty catch blocks and catch blocks that only log (JS/TS/Python/Go/Ruby/Java) |
 | `ai-slop/silent-recovery` | warning | Catch blocks that log without including the caught error and then continue execution |
 | `ai-slop/meta-comment` | warning | Comments about implementation phases, agent behavior, or generated-code process rather than the code itself |
