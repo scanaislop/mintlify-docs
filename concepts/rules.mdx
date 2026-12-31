@@ -55,7 +55,7 @@ The Code Quality engine measures structural complexity, locates dead code, and i
   <Tab title="Duplication & Dead Code">
     | Rule | What it catches |
     |---|---|
-    | `code-quality/duplicate-block` | Repeated blocks of implementation code that should be extracted or shared |
+    | `code-quality/duplicate-block` | Repeated logic within a JavaScript or TypeScript file, across JavaScript and TypeScript files, or between Python files. Cross-file reports point to the original location. |
     | `code-quality/repeated-chained-call` | Repeated long call chains on the same receiver that should be cached or factored |
     | `code-quality/unused-declaration` | Unused top-level declarations safe to remove |
   </Tab>
@@ -94,6 +94,7 @@ The AI Slop engine is what makes aislop unique. These are the patterns AI coding
 <Accordion title="Exception and error handling">
   | Rule | Severity | What it catches |
   |---|---|---|
+  | `ai-slop/unused-css` | warning | CSS and SCSS classes with no detected reference. Check runtime-generated markup before removing a selector. |
   | `ai-slop/swallowed-exception` | error | Empty catch blocks, or catch blocks that only log (JS/TS/Python/Go/Ruby) |
   | `ai-slop/silent-recovery` | warning | Catch blocks that log without including the caught error and then continue |
   | `ai-slop/redundant-try-catch` | warning | JS/TS catch blocks that only rethrow the same error without adding context, cleanup, or recovery |
